@@ -1,0 +1,31 @@
+# Hive Project Configuration
+# This file is tracked in git - do not put secrets here!
+
+project:
+  name: my-project
+  description: Hive project
+
+# Default settings for this project
+defaults:
+  model: ollama/llama3
+  temperature: 0.7
+  max_tokens: 2000
+
+# Context collection configuration
+context:
+  needs: [git, files]
+  
+  git:
+    enabled: true
+    include: ["*"]
+    exclude: ["vendor/", "node_modules/", ".git/"]
+    max_diff_lines: 500
+    
+  files:
+    include: ["README.md", "docs/"]
+    exclude: ["*.log"]
+    max_size: 100kb
+    
+  env:
+    load: [".env.example"]
+    expose: []

@@ -1,0 +1,9 @@
+name: hello-world
+description: "A simple example workflow"
+
+steps:
+  greet:
+    model: ollama/llama3
+    prompt: |
+      Say a friendly hello to the user.
+      Keep it brief and warm.
